@@ -1,0 +1,55 @@
+  <!-- In your HTML body, keep spellArea empty by default -->
+  <h1>Welcome to the Magical Spell Generator!</h1>
+  <div id="spellArea"></div>
+
+  <button id="generateButton">Generate Spell</button>
+  <button id="resetButton">Reset</button>
+
+  <h3>Ingredients:</h3>
+  <ul id="ingredientsList">
+    <li>Dragon Scale</li>
+    <li>Phoenix Feather</li>
+    <li>Unicorn Horn</li>
+  </ul>
+
+  <script>
+    const generateButton = document.getElementById("generateButton");
+    const resetButton = document.getElementById("resetButton");
+    const spellArea = document.getElementById("spellArea");
+    const ingredients = document.querySelectorAll("#ingredientsList li");
+
+    let countdownInterval;
+
+    function getRandomColor() {
+      const r = Math.floor(Math.random() * 256);
+      const g = Math.floor(Math.random() * 256);
+      const b = Math.floor(Math.random() * 256);
+      return `rgb(${r}, ${g}, ${b})`;
+    }
+
+    generateButton.addEventListener("click", () => {
+      clearInterval(countdownInterval);
+
+      let count = 3;
+      spellArea.textContent = count;
+
+      countdownInterval = setInterval(() => {
+        count--;
+        if (count > 0) {
+          spellArea.textContent = count;
+        } else {
+          clearInterval(countdownInterval);
+          const randomIndex = Math.floor(Math.random() * ingredients.length);
+          spellArea.textContent = ingredients[randomIndex].textContent;
+          spellArea.style.backgroundColor = getRandomColor();
+        }
+      }, 1000);
+    });
+
+    // Clears spellArea completely to match its empty default state
+    resetButton.addEventListener("click", () => {
+      clearInterval(countdownInterval);
+      spellArea.textContent = "";
+      spellArea.style.backgroundColor = "";
+    });
+  </script>
